@@ -48,6 +48,7 @@ Features:
 
 OUTPUT:
 
+<img width="1359" height="643" alt="Image" src="https://github.com/user-attachments/assets/8c209fe4-fe30-4a11-9551-ef2a1d950c76" />
 
 
 
