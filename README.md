@@ -1,60 +1,68 @@
-# Real-Time-Chat-Application.
+# PulseChat — Java Full-Stack Real-Time Chat Application
 
+A full-stack real-time chat application built with **Java 21**, **Spring Boot**, **Jakarta WebSocket**, **REST APIs**, and an integrated **HTML/CSS/JavaScript** frontend.
 
-COMPANY: CODTECH IT SOLUTIONS.
+## Features
 
-NAME: KANDULA.NITHYA POOJITH
+- **Real-Time Messaging**: Low-latency bidirectional communication over WebSocket (`/ws/chat`).
+- **Multi-Room Channels**: Default rooms (`#general`, `#tech`, `#random`) plus dynamic room creation and instant room switching.
+- **Live Presence & User List**: Real-time online user lists per room and join/leave system notifications.
+- **Typing Indicators**: Live typing state broadcast to other users in the same room.
+- **Message History & REST Integration**: In-memory per-room history served on room join and via REST endpoints (`/api/chat/*`).
+- **Resilient Frontend**: XSS-safe rendering, responsive sidebar layout, and automatic WebSocket reconnection.
 
-INTERN ID: CT08DG912
+## Project Structure
 
-DOMAIN: Full Stack Web Development.
+```text
+chat-app/
+├── pom.xml
+├── src/
+│   ├── main/
+│   │   ├── java/com/chatapp/
+│   │   │   ├── ChatApplication.java
+│   │   │   ├── controller/ChatRestController.java
+│   │   │   ├── model/
+│   │   │   │   ├── ChatMessage.java
+│   │   │   │   ├── RoomSummary.java
+│   │   │   │   ├── WsInboundPacket.java
+│   │   │   │   └── WsOutboundPacket.java
+│   │   │   ├── service/ChatService.java
+│   │   │   └── websocket/
+│   │   │       ├── ChatWebSocketEndpoint.java
+│   │   │       └── WebSocketConfig.java
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       └── static/
+│   │           ├── index.html
+│   │           ├── style.css
+│   │           └── app.js
+│   └── test/
+│       └── java/com/chatapp/ChatIntegrationTest.java
+```
 
-DURATION: 8 weeks.
+## Endpoints
 
-MENTOR: NEELA SANTHOSH
+- **Frontend UI**: `GET /` (served at `http://localhost:8080`)
+- **WebSocket**: `ws://localhost:8080/ws/chat`
+- **REST API**:
+  - `GET /api/chat/health` — backend status and active connection count
+  - `GET /api/chat/rooms` — list rooms with active user and message counts
+  - `POST /api/chat/rooms` — create a room (`{"name": "room-name"}`)
+  - `GET /api/chat/rooms/{room}/messages` — recent messages in a room
+  - `GET /api/chat/rooms/{room}/users` — online users in a room
 
-Description:
+## Running the Application
 
-This is an actual real-time chat application built during my Full Stack Web Development Internship. It allows multiple users to join a shared chat room, send and receive messages in real-time, and know who is typing. The application utilizes Node.js, Express, and Socket.IO for real-time communication with a minimal and responsive frontend.
+From `chat-app/`:
 
+```bash
+mvn spring-boot:run
+```
 
-Technologies Used:
+Then open `http://localhost:8080` in two or more browser tabs to chat in real time.
 
-Frontend: HTML, CSS, JavaScript.
+## Running Tests
 
-Backend: Node.js, Express.js.
-
-Real-Time Communication: Socket.IO.
-
-Hosting: Localhost.
-
-Editor: Visual Studio Code.
-
-
-Features:
-
-1.Real-time messaging using Socket.IO.
-
-2.Join with a custom username.
-
-3.Live typing indicators.
-
-4.User join/leave notifications.
-
-5.Clean and responsive UI (HTML, CSS, JavaScript).
-
-6.Backend with Node.js + Express.
-
-
-OUTPUT:
-
-<img width="1359" height="643" alt="Image" src="https://github.com/user-attachments/assets/8c209fe4-fe30-4a11-9551-ef2a1d950c76" />
-
-
-
-AUTHOR:
-
-https://github.com/Poojith-62
-
-
-
+```bash
+mvn test
+```
